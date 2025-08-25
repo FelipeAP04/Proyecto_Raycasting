@@ -1,0 +1,16 @@
+#!/bin/bash
+echo "Testing texture implementation..."
+echo "Available university textures:"
+ls -la "/home/lipito/Proyecto1_Raylib/assets/textures/university/"
+echo ""
+echo "Available starship textures:"
+ls -la "/home/lipito/Proyecto1_Raylib/assets/textures/starship/"
+echo ""
+echo "Testing game startup for 3 seconds..."
+cd "/home/lipito/Proyecto1_Raylib"
+timeout 3s cargo run --release
+echo ""
+echo "Exit code: $?"
+echo "If exit code is 124, the game ran successfully and was terminated by timeout."
+echo "If exit code is 139, there was a segmentation fault."
+echo "If exit code is 0, the game exited normally."

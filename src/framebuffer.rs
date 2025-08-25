@@ -51,6 +51,7 @@ impl Framebuffer {
     ) {
         if let Ok(texture) = window.load_texture_from_image(raylib_thread, &self.color_buffer) {
             let mut renderer = window.begin_drawing(raylib_thread);
+            renderer.clear_background(Color::BLACK); // Clear the window background first
             renderer.draw_texture(&texture, 0, 0, Color::WHITE);
         }
     }
